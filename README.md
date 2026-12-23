@@ -1,47 +1,17 @@
-# Caller ID Spoofer
+# SpoofWave email API client
 
-`spoofcall.py` is a Python script that allows you to update the caller ID for your SpoofWave account using the SpoofWave API. This script takes your username and a new caller ID as command-line arguments to make the API request.
+A minimal Python client for one authorized email test. This replaces the mistakenly copied call-account script. The legacy filename `spoofcall.py` is retained.
 
-## Overview
+## Setup and usage
 
-With the `spoofcall.py` script, you can easily change the caller ID used in your SpoofWave account. This is useful for updating the caller ID for outgoing calls. The script uses the [SpoofWave API](https://spoofwave.com/docs) to perform this operation.
+Requires Python 3 and `requests` (`python -m pip install requests`). Set `SPOOFWAVE_LICENSE_KEY` in your environment; never put your license in source control.
 
-## Requirements
-
-To use this script, you will need:
-
-- **Python 3.x**: The script is compatible with Python 3.
-- **`requests` Library**: A Python library for making HTTP requests.
-
-## Installation
-
-Follow these steps to set up and use the `spoofcall.py` script:
-
-1. **Download or Clone the Repository**
-
-   Clone the repository or download the `spoofcall.py` script.
-
-2. **Install the Required Library**
-
-   Install the `requests` library, if you don't have it already:
-
-   ```bash
-   pip install requests
-   ```
-## Usage
-To run the script, use the following command format:
-
-```bash
-python3 spoofcall.py YOUR_USERNAME CALLER_ID
+```sh
+python spoofcall.py --sender-name "Authorized test" --sender-email sender@example.com --recipient-email recipient@example.com --subject "Test" --message "Authorized test message" --server 1
 ```
 
-If you do not have a SpoofWave account, you can [sign up here](https://spoofwave.com/signup) to create a new account and obtain your credentials.
+Replace example addresses with addresses you have permission to test. The script asks you to type `SEND` before making a real request. It uses the documented form-encoded email endpoint, not the call endpoint. Server must be 1 or 2.
 
-## Example Usage
+Requests have a timeout and are not automatically retried. A success response indicates API acceptance, not delivery. If a timeout occurs, verify the outcome before sending again.
 
-Here is a full example of running the script:
-
-```bash
-$ python3 spoofcall.py your_username +351123456789
-Caller ID updated successfully.
-Balance: 50.0000
+[Current API documentation](https://docs.spoofwave.com/api-reference/spoof/email-spoof) · [Website](https://spoofwave.com) · [Support](mailto:x@spoofwave.com)
